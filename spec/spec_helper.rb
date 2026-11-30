@@ -12,13 +12,12 @@ FIXTURES_PATH = File.expand_path('fixtures', __dir__)
 require 'simplecov'
 
 SimpleCov.start('rails') do
+  # Report on these files even when no spec loads them
+  cover 'app/**/*.rb', 'lib/**/*.rb'
+
   # Ignore these because simplecov doesn't detect when traject
   # loads and evals them. See https://github.com/traject/traject/blob/6df447621826b92e26a4675a2f7610f8c78056ff/lib/traject/indexer.rb#L193
-  add_filter 'lib/traject/'
-
-  # the upstream default is app + lib, but track_files doesn't respect any
-  # applied filters. https://github.com/colszowka/simplecov/issues/610
-  track_files 'app/**/*.rb'
+  skip 'lib/traject/'
 end
 
 RSpec.configure do |config|
