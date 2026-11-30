@@ -47,10 +47,10 @@ export default class extends Controller {
   async render() {
     if (this.widgetId !== undefined) return
 
+    this.setSubmitDisabled(true)
     const turnstile = await loadTurnstile()
     if (!this.element.isConnected || this.widgetId !== undefined) return
 
-    this.setSubmitDisabled(true)
     this.widgetId = turnstile.render(this.element, {
       sitekey: this.sitekeyValue,
       action: this.actionValue,
