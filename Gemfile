@@ -130,7 +130,6 @@ gem 'rails_autolink'
 
 # Used for shared reporting https://github.com/sul-dlss/exhibits/issues/2069
 gem 'redis', '~> 5.0'
-gem 'recaptcha', '~> 5.17.1'
 
 gem 'bot_challenge_page', '~> 1.0'
 

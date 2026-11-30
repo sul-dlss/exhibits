@@ -81,3 +81,7 @@ revision: <%= File.read("#{Rails.root}/REVISION").chomp if File.exist?("#{Rails.
 
 throttling:
   redis_url:
+# Cloudflare Turnstile keys for the feedback form. These are the same keys used by bot_challenge_page.
+turnstile:
+  site_key: <%= ENV.fetch('TURNSTILE_SITE_KEY', nil) %>
+  secret_key: <%= ENV.fetch('TURNSTILE_SECRET_KEY', nil) %>

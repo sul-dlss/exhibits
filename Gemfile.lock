@@ -606,7 +606,6 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    recaptcha (5.17.1)
     redcarpet (3.6.1)
     redis (5.4.1)
       redis-client (>= 0.22.0)
@@ -856,7 +855,6 @@ DEPENDENCIES
   rails (~> 8.1)
   rails-controller-testing
   rails_autolink
-  recaptcha (~> 5.17.1)
   redis (~> 5.0)
   riiif
   rsolr
