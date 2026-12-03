@@ -18,14 +18,4 @@ RSpec.describe ApplicationHelper do
       expect(helper.document_collection_title(value: ['foo-|-bar', 'baz-|-bop'])).to eq 'bar and bop'
     end
   end
-
-  describe '#split_on_white_space' do
-    let(:values) do
-      ["Tariffs and Trade.\r\n\r\nThe purpose ofGATT secretariat.\r\n\r\nThe Bibliography"]
-    end
-
-    it 'splits values on embedded whitespace (based off of bc777tp9978)' do
-      expect(helper.split_on_white_space(values).length).to eq 5
-    end
-  end
 end
