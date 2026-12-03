@@ -17,3 +17,7 @@ feature_flags:
     index_related_content: true
     add_resource_type_index_field: true
     uat_embed: true
+# Cloudflare's "always passes" testing keys: https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+turnstile:
+  site_key: <%= ENV.fetch('TURNSTILE_SITE_KEY', '1x00000000000000000000AA') %>
+  secret_key: <%= ENV.fetch('TURNSTILE_SECRET_KEY', '1x0000000000000000000000000000000AA') %>

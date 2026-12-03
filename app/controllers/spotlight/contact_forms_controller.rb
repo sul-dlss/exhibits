@@ -4,7 +4,7 @@
 spotlight_path = Gem::Specification.find_by_name('blacklight-spotlight').full_gem_path
 require_dependency File.join(spotlight_path, 'app/controllers/spotlight/contact_forms_controller')
 
-# Override the upstream controller to add recaptcha
+# Override the upstream controller to add a Cloudflare Turnstile check
 module Spotlight
   ##
   # Controller for routing exhibit feedback from users
@@ -12,7 +12,7 @@ module Spotlight
     def create
       return render 'new' unless @contact_form.valid?
 
-      if verify_recaptcha(action: 'feedback', minimum_score: 0.5)
+      if verify_turnstile
         send_feedback
       else
         report_failure
@@ -20,6 +20,10 @@ module Spotlight
     end
 
     private
+
+    def verify_turnstile
+      TurnstileVerifier.verify(token: params['cf-turnstile-response'], remote_ip: request.remote_ip)
+    end
 
     def send_feedback
       ContactMailer.report_problem(@contact_form).deliver_now

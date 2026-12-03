@@ -21,9 +21,9 @@ RSpec.describe Spotlight::ContactFormsController do
   end
 
   describe 'POST create' do
-    context 'when recaptcha verification succeeds' do
+    context 'when turnstile verification succeeds' do
       before do
-        allow(controller).to receive(:verify_recaptcha).and_return(true)
+        allow(TurnstileVerifier).to receive(:verify).and_return(true)
       end
 
       it 'sends an email' do
@@ -46,9 +46,9 @@ RSpec.describe Spotlight::ContactFormsController do
       end
     end
 
-    context 'when recaptcha verification fails' do
+    context 'when turnstile verification fails' do
       before do
-        allow(controller).to receive(:verify_recaptcha).and_return(false)
+        allow(TurnstileVerifier).to receive(:verify).and_return(false)
       end
 
       it 'alerts the failure in the flash message' do

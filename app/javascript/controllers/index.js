@@ -11,6 +11,7 @@ import FullTextCollapseController from "./full_text_collapse_controller"
 import IndexStatusController from "./index_status_controller"
 import SiteSearchTypeController from "./site_search_type_controller"
 import TableOfContentsController from "./table_of_contents_controller"
+import TurnstileController from "./turnstile_controller"
 
 application.register("bibliography", BibliographyController)
 application.register("cited-documents", CitedDocumentsController)
@@ -19,3 +20,4 @@ application.register("full-text-collapse", FullTextCollapseController)
 application.register("index-status", IndexStatusController)
 application.register("site-search-type", SiteSearchTypeController)
 application.register("table-of-contents", TableOfContentsController)
+application.register("turnstile", TurnstileController)
