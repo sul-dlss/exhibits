@@ -10,8 +10,6 @@ class EmbeddedMiradorComponent < ViewComponent::Base
 
   attr_reader :document, :block
 
-  delegate :iiif_drag_n_drop, to: :helpers
-
   def render?
     document.manifest_url.present?
   end
