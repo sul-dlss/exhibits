@@ -687,12 +687,10 @@
       <!-- for advanced search publisher text box -->
       <str name="qf_pub_info">
         pub_search                     vern_pub_search
-        pub_country
         pub_date_search
       </str>
       <str name="pf_pub_info">
         pub_search^5                   vern_pub_search^5
-        pub_country^5
         pub_date_search^5
       </str>
       <str name="pf3_pub_info">pub_search^3 vern_pub_search^3</str>
@@ -700,12 +698,10 @@
 
       <str name="qf_pub_info_cjk">
         pub_search                     vern_pub_search                     cjk_pub_search
-        pub_country
         pub_date_search
       </str>
       <str name="pf_pub_info_cjk">
         pub_search^5                   vern_pub_search^5                   cjk_pub_search^5
-        pub_country^5
         pub_date_search^5
       </str>
       <str name="pf3_pub_info_cjk">pub_search^3 vern_pub_search^3 cjk_pub_search^3</str>
