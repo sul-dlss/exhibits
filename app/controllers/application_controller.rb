@@ -14,6 +14,7 @@ class ApplicationController < ActionController::Base
   # these methods in order to perform user specific actions.
 
   layout 'spotlight/spotlight'
+  helper Spotlight::ApplicationHelper
 
   # Prevent CSRF attacks by raising an exception.
   # For APIs, you may want to use :null_session instead.

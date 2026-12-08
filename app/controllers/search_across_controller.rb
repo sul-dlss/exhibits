@@ -8,7 +8,6 @@ class SearchAcrossController < CatalogController
   include Blacklight::Catalog
   include Spotlight::Catalog
 
-  helper Spotlight::ApplicationHelper
   include BlacklightRangeLimit::ControllerOverride
 
   helper SearchAcrossBlacklightOverrides
