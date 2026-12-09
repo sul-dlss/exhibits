@@ -9,6 +9,8 @@ class MetadataButtonComponent < ViewComponent::Base
   end
 
   def render?
-    @document.dor_resource_type?
+    # The metadata route is nested under an exhibit, so the button can't be shown
+    # on the cross-exhibit catalog page (/catalog/:id), where there is no exhibit.
+    @exhibit.present? && @document.dor_resource_type?
   end
 end
