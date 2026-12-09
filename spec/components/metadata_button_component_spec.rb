@@ -16,6 +16,14 @@ RSpec.describe MetadataButtonComponent, type: :component do
     end
   end
 
+  context 'when there is no exhibit (e.g. the cross-exhibit catalog page)' do
+    let(:exhibit) { nil }
+
+    it 'does not display the metadata button' do
+      expect(rendered).not_to have_css 'a', text: 'More details »'
+    end
+  end
+
   context 'when document is not a dor resource' do
     let(:document) { SolrDocument.new(id: 'abc') }
 
