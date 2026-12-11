@@ -40,7 +40,9 @@ body {
 .page-header {
   font-size: 2rem;
 
-  small {
+  // Spotlight gives the subtitle the .h2 class, so this needs to outrank #content .h2 below
+  small,
+  #content & small {
     font-size: 1.5rem;
   }
 }

@@ -83,7 +83,7 @@ gem 'bootstrap_form', '~> 5.4'
 gem 'blacklight', '~> 9.2'
 gem 'blacklight-gallery', '~> 6.1'
 gem 'blacklight_heatmaps', '~> 2.1'
-gem 'blacklight-spotlight', '~> 6.0.0.rc3'
+gem 'blacklight-spotlight', '~> 6.0.0.rc4'
 gem 'blacklight_advanced_search'
 gem 'blacklight_range_limit', '~> 9.0'
 gem 'devise'
@@ -138,8 +138,3 @@ gem 'cssbundling-rails', '~> 1.4'
 gem 'jsbundling-rails', '~> 1.3'
 
 gem 'rack-cors', '~> 2.0'
-
-# json 3 removed JSON.fast_generate, which blacklight-spotlight (<= 6.0.0.rc3) still
-# calls in Spotlight::Etl::Executor#transform_data_for_debugging. Rails supports
-# json 3 as of 8.1.4.
-gem 'json', '< 3'
