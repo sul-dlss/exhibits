@@ -14,7 +14,7 @@ class Purl
   end
 
   delegate :exists?, to: :purl_cocina_service
-  delegate :cocina_doc, :collection?, :containing_collections,
+  delegate :cocina, :collection?, :containing_collections,
            :coordinates_as_envelope, :coordinates_as_point,
            :virtual_object?, :virtual_object_members, to: :cocina_record
   delegate :box, :folder, :physical_location, :series, to: :cocina_physical_location

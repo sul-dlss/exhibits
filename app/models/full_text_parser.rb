@@ -20,7 +20,7 @@ class FullTextParser
 
   attr_reader :purl_object
 
-  delegate :cocina_doc, :bare_druid, to: :purl_object
+  delegate :cocina, :bare_druid, to: :purl_object
 
   # @return [Array<Hash>] an array of hashes representing the OCR files
   def ocr_files
@@ -75,7 +75,7 @@ class FullTextParser
   # Supports feigenbaum style transcription files
   # where the filename is the druid with a .txt extension.
   def text_transcription_files
-    resource_contains(cocina_doc).flat_map do |resource|
+    resource_contains(cocina).flat_map do |resource|
       resource_contains(resource).select do |file|
         file.fetch('filename', '') == "#{bare_druid}.txt"
       end
@@ -92,7 +92,7 @@ class FullTextParser
   end
 
   def transcription_resources
-    resource_contains(cocina_doc).select do |resource|
+    resource_contains(cocina).select do |resource|
       resource.fetch('type', '').in?(TRANSCRIPTION_RESOURCE_TYPES)
     end
   end

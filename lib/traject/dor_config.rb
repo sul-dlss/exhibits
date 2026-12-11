@@ -142,7 +142,7 @@ to_field 'series_ssi', (accumulate { |resource, *_| resource.series })
 to_field 'genre_ssim', cocina_display(:genres_search)
 to_field 'genre_ssim', cocina_display(:subject_genres)
 
-to_field 'identifier_ssim', (accumulate { |resource, *_| resource.cocina_record.identifiers.map(&:value) })
+to_field 'identifier_ssim', (accumulate { |resource, *_| resource.cocina_record.identifiers.map { |id| id.uri || id.value } })
 
 # add coordinates solr field containing the cartographic coordinates
 to_field 'coordinates_tesim', cocina_display(:coordinates)
