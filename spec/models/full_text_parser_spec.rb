@@ -5,8 +5,8 @@ require 'rails_helper'
 RSpec.describe FullTextParser do
   subject(:parser) { described_class.new(purl_object) }
 
-  let(:purl_object) { instance_double(Purl, bare_druid: 'cc842mn9348', cocina_doc:) }
-  let(:cocina_doc) { JSON.parse(File.read(File.join(FIXTURES_PATH, 'cocina/cc842mn9348.json'))) }
+  let(:purl_object) { instance_double(Purl, bare_druid: 'cc842mn9348', cocina:) }
+  let(:cocina) { JSON.parse(File.read(File.join(FIXTURES_PATH, 'cocina/cc842mn9348.json'))) }
 
   describe '#ocr_files' do
     subject(:ocr_files) { parser.ocr_files }
@@ -54,8 +54,8 @@ RSpec.describe FullTextParser do
     end
 
     context 'with an hOCR transcription' do
-      let(:purl_object) { instance_double(Purl, bare_druid: 'hocrexample', cocina_doc:) }
-      let(:cocina_doc) { JSON.parse(File.read(File.join(FIXTURES_PATH, 'cocina/hocrexample.json'))) }
+      let(:purl_object) { instance_double(Purl, bare_druid: 'hocrexample', cocina:) }
+      let(:cocina) { JSON.parse(File.read(File.join(FIXTURES_PATH, 'cocina/hocrexample.json'))) }
       let(:text) do
         <<-FIXTURE
           <html>
@@ -82,8 +82,8 @@ RSpec.describe FullTextParser do
     end
 
     context 'with a plain-text transcription' do
-      let(:purl_object) { instance_double(Purl, bare_druid: 'xt162pg0437', cocina_doc:) }
-      let(:cocina_doc) { JSON.parse(File.read(File.join(FIXTURES_PATH, 'cocina/xt162pg0437.json'))) }
+      let(:purl_object) { instance_double(Purl, bare_druid: 'xt162pg0437', cocina:) }
+      let(:cocina) { JSON.parse(File.read(File.join(FIXTURES_PATH, 'cocina/xt162pg0437.json'))) }
 
       before do
         stub_request(
