@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
-# Retrieves data from PURL in the specified format (XML, JSON, MODS)
+# Retrieves data from PURL in the specified format (JSON, MODS)
 class PurlService
   attr_reader :druid
 
   # @param druid [String] the PURL identifier (Druid) without the 'druid:' prefix
-  # @param format [Symbol] the format of the response, defaults to :xml
+  # @param format [Symbol] the format of the response (:json or :mods)
   # @example
   #   PurlService.new('cd028hy1429', format: :json)
-  def initialize(druid, format: :xml)
+  def initialize(druid, format:)
     @druid = druid
     @format = format
   end
