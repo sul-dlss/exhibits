@@ -62,6 +62,22 @@ RSpec.describe Purl do
     end
   end
 
+  describe '#exists?' do
+    it 'is true when PURL returns the Cocina JSON' do
+      expect(purl.exists?).to be true
+    end
+
+    context 'when PURL returns a 404' do
+      before do
+        stub_request(:get, "https://purl.stanford.edu/#{druid}.json").to_return(status: 404)
+      end
+
+      it 'is false' do
+        expect(purl.exists?).to be false
+      end
+    end
+  end
+
   describe '#bare_druid' do
     it 'returns the druid without the "druid:" prefix' do
       expect(purl.bare_druid).to eq('kj040zn0537')

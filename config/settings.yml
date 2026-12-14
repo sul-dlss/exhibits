@@ -15,7 +15,7 @@ GOOGLE_SITE_VERIFICATION: "654321sitever"
 analytics_debug: true
 
 purl:
-  url: "https://purl.stanford.edu/%{druid}"
+  url: "https://purl.stanford.edu"
   uat_url: "https://sul-purl-uat.stanford.edu/%{druid}"
   iiif_manifest_url: "https://purl.stanford.edu/%{druid}/iiif/manifest"
 sidekiq:

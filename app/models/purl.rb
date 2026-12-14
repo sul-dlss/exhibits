@@ -13,7 +13,6 @@ class Purl
     @druid = druid
   end
 
-  delegate :exists?, to: :purl_cocina_service
   delegate :cocina, :collection?, :containing_collections,
            :coordinates_as_envelope, :coordinates_as_point,
            :virtual_object?, :virtual_object_members, to: :cocina_record
@@ -34,10 +33,15 @@ class Purl
     @bare_druid ||= druid.delete_prefix('druid:')
   end
 
+  # @return [Boolean] true if the PURL has public Cocina metadata
+  def exists?
+    fetched_cocina_record.present?
+  end
+
   # @return [CocinaDisplay::CocinaRecord] an object from the cocina-display gem that provides
   # methods for accessing Cocina metadata for indexing and display
   def cocina_record
-    @cocina_record ||= CocinaDisplay::CocinaRecord.new(JSON.parse(purl_cocina_service.response_body.presence || '{}'))
+    @cocina_record ||= fetched_cocina_record || CocinaDisplay::CocinaRecord.new({})
   end
 
   # @return [CocinaPhysicalLocation] an object that provides methods for accessing
@@ -69,8 +73,11 @@ class Purl
 
   private
 
-  def purl_cocina_service
-    @purl_cocina_service ||= PurlService.new(bare_druid, format: :json)
+  # @return [CocinaDisplay::CocinaRecord, nil] the record from PURL, or nil if PURL didn't return it
+  def fetched_cocina_record
+    return @fetched_cocina_record if defined?(@fetched_cocina_record)
+
+    @fetched_cocina_record = CocinaDisplay::CocinaRecord.fetch(bare_druid, purl_url: Settings.purl.url)
   end
 
   # Normalize the role text to use consistent capitalization and remove trailing punctuation.
