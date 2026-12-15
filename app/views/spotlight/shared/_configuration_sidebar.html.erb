@@ -1,5 +1,5 @@
 <% # overridden from Spotlight to add the Services link at the bottom %>
-<h4 class="nav-heading"><%=t(:'spotlight.configuration.sidebar.header') %></h4>
+<h3 class="nav-heading h5"><%= t(:'spotlight.configuration.sidebar.header') %></h3>
 <ul class="nav sidenav flex-column">
   <% if can? :update, current_exhibit %>
     <%= nav_link t(:'spotlight.configuration.sidebar.settings'), spotlight.edit_exhibit_path(current_exhibit) %>
