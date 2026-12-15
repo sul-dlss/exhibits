@@ -237,8 +237,6 @@ GEM
       time (< 1.0)
     csl-styles (2.0.2)
       csl (~> 2.0)
-    cssbundling-rails (1.4.3)
-      railties (>= 6.0.0)
     csv (3.3.7)
     database_cleaner (2.1.0)
       database_cleaner-active_record (>= 2, < 3)
@@ -820,7 +818,6 @@ DEPENDENCIES
   cocina_display (~> 3.0)
   config
   csl-styles (~> 2.0, < 2.1)
-  cssbundling-rails (~> 1.4)
   database_cleaner
   debug
   devise

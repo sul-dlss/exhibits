@@ -1,5 +1,3 @@
-// scss-lint:disable ImportantRule
-
 body {
   margin-bottom: 0;
 }
@@ -7,47 +5,50 @@ body {
 .dd-list {
   .panel-default {
     > .panel-heading {
-      background-color: $gray-200;
+      background-color: var(--bs-gray-200);
     }
   }
 }
 
 .panel-default {
   .page {
-    background-color: $gray-200;
+    background-color: var(--bs-gray-200);
   }
 }
 
 #content .browse-landing .text-overlay .browse-category-title {
-  @media (min-width: breakpoint-min("md")) and (max-width: breakpoint-min("lg")) {
+  @media (min-width: 768px) and (max-width: 992px) {
     font-size: 1.4rem;
     line-height: 1.1;
   }
 
-  @media (min-width: breakpoint-min("lg")) and (max-width: breakpoint-min("xl")) {
-    font-size: $h4-font-size;
+  @media (min-width: 992px) and (max-width: 1200px) {
+    font-size: 1.5rem;
   }
 
-  small {
-    @media (min-width: breakpoint-min("md")) and (max-width: breakpoint-min("lg")) {
+  small,
+  .small {
+    @media (min-width: 768px) and (max-width: 992px) {
       font-size: 1.125rem;
     }
   }
 }
 
-// Adjust size of page titles, headings, etc.
+/* Adjust size of page titles, headings, etc. */
 .page-title,
 .page-header {
   font-size: 2rem;
 
-  // Spotlight gives the subtitle the .h2 class, so this needs to outrank #content .h2 below
+  /* Spotlight gives the subtitle the .h2 class, so this needs to outrank #content .h2 below */
   small,
+  .small,
   #content & small {
     font-size: 1.5rem;
   }
 }
 
-.blacklight-browse main h1 {
+.blacklight-browse main h1,
+.blacklight-browse main .h1 {
   font-size: 2rem;
 }
 
@@ -59,7 +60,8 @@ body {
   color: inherit;
 }
 
-small.form-text {
+small.form-text,
+.form-text.small {
   font-size: 0.875rem;
 }
 
@@ -68,7 +70,8 @@ table#exhibit-specific-fields .field-label {
   font-size: 1.125rem;
 }
 
-#content h2 {
+#content h2,
+#content .h2 {
   font-size: 1.75rem;
 
   &.card-title {
@@ -106,7 +109,8 @@ table#exhibit-specific-fields .field-label {
 
 h3,
 .h3,
-.empty-page-block h2 {
+.empty-page-block h2,
+.empty-page-block .h2 {
   font-size: 1.5rem;
 }
 
@@ -120,7 +124,12 @@ h5,
   font-size: 1rem;
 }
 
-// Ajustments to sidebars to use SUL color palette, more compact vertical spacing
+/* Ajustments to sidebars to use SUL color palette, more compact vertical spacing */
+/* Spotlight sets line-height: 2 on "#sidebar h4"; Blacklight's facets heading is an h2 with the .h4 class */
+#sidebar .h4 {
+  line-height: 2;
+}
+
 #sidebar li {
   margin-top: 0;
 }
@@ -129,7 +138,7 @@ h5,
   padding: 0.25rem;
 
   .blacklight-about_pages-show & {
-    // accommodate likely occurrence of multi-line items
+    /* accommodate likely occurrence of multi-line items */
     padding-bottom: 4px;
     padding-top: 4px;
   }
@@ -138,21 +147,22 @@ h5,
 .page-sidebar .nav-link.active,
 #sidebar ol.sidenav li.active,
 #sidebar ul.sidenav li.active a,
-#sidebar ol.sidenav li.active h2 {
+#sidebar ol.sidenav li.active h2,
+#sidebar ol.sidenav li.active .h2 {
   font-weight: 600;
   cursor: default;
   text-decoration: none;
 }
 
 .blacklight-about_pages-show #sidebar {
-  margin-top: $spacer;
+  margin-top: 1rem;
 
   .contacts-header {
-    margin-top: $spacer * 2.5;
+    margin-top: 2.5rem;
   }
 }
 
-// Use SUL colors for facet sidebar
+/* Use SUL colors for facet sidebar */
 .facets-header {
   padding-top: 0;
 }
@@ -172,11 +182,14 @@ h5,
 
 .search-widgets {
   .btn {
-    @extend .btn-sm;
+    --bs-btn-padding-y: 0.25rem;
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-font-size: 0.875rem;
+    --bs-btn-border-radius: var(--bs-border-radius-sm);
   }
 
   .view-type-group {
-    height: $input-height-sm;
+    height: calc(1.5em + 0.5rem + calc(var(--bs-border-width) * 2));
     .active {
       --bs-btn-active-bg: var(--stanford-digital-blue);
       --bs-btn-active-color: white;
@@ -193,9 +206,9 @@ h5,
     font-weight: 500;
 
     &::before {
-      // Licensed (required to change color) from:
-      // https://thenounproject.com/search/?q=justice%20scale&i=3316424
-      content: url("social-justice.svg");
+      /* Licensed (required to change color) from: */
+      /* https://thenounproject.com/search/?q=justice%20scale&i=3316424 */
+      content: url("../social-justice.svg");
       display: inline-flex;
       height: 1.3rem;
       margin-right: 0.6rem;
@@ -206,13 +219,10 @@ h5,
     &.active {
       font-weight: 600;
     }
-    
   }
 }
 
-// A hackety McHack so that the search fields contain "Everything" in all the browsers
+/* A hackety McHack so that the search fields contain "Everything" in all the browsers */
 #exhibit-navbar #search_field {
   min-width: 127px;
 }
-
-// scss-lint:enable ImportantRule

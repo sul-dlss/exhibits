@@ -133,8 +133,6 @@ gem 'redis', '~> 5.0'
 
 gem 'bot_challenge_page', '~> 1.0'
 
-gem 'cssbundling-rails', '~> 1.4'
-
 gem 'jsbundling-rails', '~> 1.3'
 
 gem 'rack-cors', '~> 2.0'

@@ -41,8 +41,8 @@ body {
 
 .form-group .col-form-label,
 .mb-3 .col-form-label {
-  @extend .text-end !optional;
-  @extend .fw-bold !optional;
+  font-weight: 700 !important;
+  text-align: right !important;
 }
 
 th {
@@ -50,13 +50,13 @@ th {
 }
 
 .blockquote {
-  border-left: 5px solid $border-color;
+  border-left: 5px solid var(--bs-border-color);
   padding-left: 1rem;
 }
 
 .carousel-indicators li {
   background-color: transparent;
-  border: 1px solid $white;
+  border: 1px solid var(--bs-white);
   border-radius: 10px;
   cursor: pointer;
   display: inline-block;
@@ -66,29 +66,23 @@ th {
   width: 10px;
 
   &.active {
-    background-color: $white;
+    background-color: var(--bs-white);
   }
 }
 
 .carousel-control-prev,
 .carousel-control-next {
   svg {
-    fill: $white;
+    fill: var(--bs-white);
     height: 36px;
     width: 36px;
   }
 }
 
 .carousel-control-prev {
-  @include gradient-x(
-    $start-color: rgba(0, 0, 0, 0.5),
-    $end-color: rgba(0, 0, 0, 0.0001)
-  );
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.0001) 100%);
 }
 
 .carousel-control-next {
-  @include gradient-x(
-    $start-color: rgba(0, 0, 0, 0.0001),
-    $end-color: rgba(0, 0, 0, 0.5)
-  );
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.0001) 0%, rgba(0, 0, 0, 0.5) 100%);
 }

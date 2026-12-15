@@ -1,0 +1,14 @@
+/* The browse page does not have a sidebar, so some additional */
+/* column adjustments are needed to make the metadata look okay. */
+.blacklight-browse-show .documents-list .document-metadata {
+  @media (min-width: 1200px) {
+    dt {
+      flex: 0 0 auto;
+      width: 16.66666667%;
+    }
+    dd {
+      flex: 0 0 auto;
+      width: 83.33333333%;
+    }
+  }
+}

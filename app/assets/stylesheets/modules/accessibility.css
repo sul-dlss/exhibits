@@ -1,8 +1,8 @@
-// Global accessibility overrides
+/* Global accessibility overrides */
 
 .blacklight-heatmaps-index-map {
   &:focus {
-    outline: $input-focus-border-color auto 5px;
+    outline: #86b7fe auto 5px;
   }
 }
 

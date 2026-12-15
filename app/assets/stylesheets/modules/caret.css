@@ -1,8 +1,12 @@
 .show-hide-toggle {
-  @include caret();
-
   &::after {
+    display: inline-block;
     vertical-align: middle;
+    content: "";
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
     transform: rotate(-90deg);
     margin-left: 0;
   }
