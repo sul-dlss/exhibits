@@ -7,7 +7,7 @@
     <meta name="turbo-prefetch" content="false">
     <meta name="carto-basemaps-key" content="<%= Settings.carto_basemaps_key %>">
 
-    <title><%= strip_tags(@page_title || application_name) %></title>
+    <title><%= strip_tags(render_page_title) %></title>
     <% if current_exhibit %>
       <link href="<%= spotlight.opensearch_exhibit_catalog_url(current_exhibit, format: 'xml') %>" title="<%= application_name %>" type="application/opensearchdescription+xml" rel="search">
     <% end %>
