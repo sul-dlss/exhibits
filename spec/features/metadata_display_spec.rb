@@ -25,7 +25,7 @@ RSpec.feature 'Metadata display' do
       expect(page).to have_link 'Afrique Physique', href: document_url
       expect(page).to have_css 'h3', text: 'Afrique Physique'
       expect(page).not_to have_css 'dt', text: 'Title:'
-      expect(page).to have_css 'a[download="gk885tn1705.mods.xml"]', text: 'Download'
+      expect(page).to have_link 'Download', href: '/catalog/gk885tn1705.mods'
       expect(page).to have_css '.breadcrumb-item', text: 'More details'
     end
 
@@ -34,7 +34,7 @@ RSpec.feature 'Metadata display' do
       within '#blacklight-modal' do
         expect(page).to have_css 'h3', text: 'Afrique Physique'
         expect(page).not_to have_css 'dt', text: 'Title:'
-        expect(page).to have_css 'a[download="gk885tn1705.mods.xml"]', text: 'Download'
+        expect(page).to have_link 'Download', href: '/catalog/gk885tn1705.mods'
       end
     end
   end
