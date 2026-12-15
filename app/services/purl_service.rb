@@ -32,6 +32,6 @@ class PurlService
   end
 
   def purl_base_url
-    "#{Settings.purl.url}/#{druid}"
+    format(Settings.purl.url, druid:)
   end
 end

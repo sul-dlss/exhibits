@@ -35,13 +35,15 @@ class Purl
 
   # @return [Boolean] true if the PURL has public Cocina metadata
   def exists?
-    fetched_cocina_record.present?
+    cocina_record.present?
   end
 
-  # @return [CocinaDisplay::CocinaRecord] an object from the cocina-display gem that provides
-  # methods for accessing Cocina metadata for indexing and display
+  # @return [CocinaDisplay::CocinaRecord, nil] an object from the cocina-display gem that provides
+  # methods for accessing Cocina metadata for indexing and display, or nil if PURL doesn't have it
   def cocina_record
-    @cocina_record ||= fetched_cocina_record || CocinaDisplay::CocinaRecord.new({})
+    return @cocina_record if defined?(@cocina_record)
+
+    @cocina_record = CocinaDisplay::CocinaRecord.fetch(bare_druid, purl_url:)
   end
 
   # @return [CocinaPhysicalLocation] an object that provides methods for accessing
@@ -73,11 +75,9 @@ class Purl
 
   private
 
-  # @return [CocinaDisplay::CocinaRecord, nil] the record from PURL, or nil if PURL didn't return it
-  def fetched_cocina_record
-    return @fetched_cocina_record if defined?(@fetched_cocina_record)
-
-    @fetched_cocina_record = CocinaDisplay::CocinaRecord.fetch(bare_druid, purl_url: Settings.purl.url)
+  # CocinaRecord.fetch wants the PURL base URL, but the setting is a pattern like "https://purl.stanford.edu/%{druid}"
+  def purl_url
+    format(Settings.purl.url, druid: '').delete_suffix('/')
   end
 
   # Normalize the role text to use consistent capitalization and remove trailing punctuation.

@@ -16,11 +16,13 @@ RSpec.describe 'indexing integration test' do
 
     stub_request(:post, /update/)
     %w(bb099mt5053 sj775xm6965 xf680rd3068 dx969tv9730 rk684yq9989 ms016pb9280 cf386wt1778 cc842mn9348 kh392jb5994 xy581jd9710 cd150dn5012
-       vk620zs1672 ws947mh3822 gh795jd5965 hm136qv0310 kj040zn0537 jh957jy1101 nk125rg9884 ds694bw1519 vp755yy2079 ts786ny5936).each do |fixture|
+       vk620zs1672 ws947mh3822 gh795jd5965 hm136qv0310 kj040zn0537 jh957jy1101 nk125rg9884 ds694bw1519 ts786ny5936).each do |fixture|
       stub_request(:get, "https://purl.stanford.edu/#{fixture}.json").to_return(
         body: File.new(File.join(FIXTURES_PATH, "cocina/#{fixture}.json")), status: 200
       )
     end
+    # A collection that doesn't have public metadata on PURL
+    stub_request(:get, 'https://purl.stanford.edu/vp755yy2079.json').to_return(status: 404)
 
     stub_request(:get, 'http://api.geonames.org/get?geonameId=6255152&username=').with(
       headers: { 'Accept' => '*/*',
