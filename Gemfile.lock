@@ -366,6 +366,9 @@ GEM
     hashdiff (1.3.0)
     hashie (6.0.0)
       logger
+    herb (0.11.3)
+    herb (0.11.3-arm64-darwin)
+    herb (0.11.3-x86_64-linux-gnu)
     honeybadger (6.10.3)
       logger
       ostruct
@@ -832,6 +835,7 @@ DEPENDENCIES
   factory_bot_rails (~> 6.4)
   faraday
   friendly_id (~> 5.4)
+  herb (~> 0.10)
   honeybadger
   iiif-presentation
   jbuilder (~> 2.7)

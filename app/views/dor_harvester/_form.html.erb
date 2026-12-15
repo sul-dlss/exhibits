@@ -19,7 +19,7 @@
             <p><%= t('admin.items.item-submission-help_html') %></p>
 
             <%= bootstrap_form_for(harvester, url: exhibit_dor_harvester_path(exhibit_id: current_exhibit), layout: :horizontal, label_col: 'col-md-0', control_col: 'col-xs-6 col-sm-4') do |f| %>
-              <%= f.text_area :druid_list, hide_label: true, rows: 10, wrapper: { class: 'sdr-form' }  %>
+              <%= f.text_area :druid_list, hide_label: true, rows: 10, wrapper: { class: 'sdr-form' } %>
 
               <div class="form-actions">
                 <div class="primary-actions">
