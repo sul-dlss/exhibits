@@ -31,13 +31,13 @@
     <script src="//js.honeybadger.io/v6.17/honeybadger.min.js" type="text/javascript"></script>
     <script type="text/javascript">
       Honeybadger.configure({
-        apiKey: '<%= Honeybadger.config.get(:api_key) %>',
-        environment: '<%= Honeybadger.config.get(:env) %>',
-        revision: '<%= Settings.revision %>'
+        apiKey: <%= Honeybadger.config.get(:api_key).to_json %>,
+        environment: <%= Honeybadger.config.get(:env).to_json %>,
+        revision: <%= Settings.revision.to_json %>
       })
     </script>
     <script type="module">
-      import { installHoneybadgerFilter } from '<%= asset_path("honeybadger_filter.js") %>'
+      import { installHoneybadgerFilter } from <%= asset_path("honeybadger_filter.js").to_json %>
 
       installHoneybadgerFilter(Honeybadger)
     </script>
@@ -46,10 +46,10 @@
     <%= csrf_meta_tags %>
     <%= content_for(:head) %>
     <% if @document %>
-      <% add_document_meta_content(@document) %>
+      <% add_document_meta_content(@document) %> <%# herb:disable erb-no-unused-expressions %>
     <% elsif current_exhibit %>
       <% description(current_exhibit.description) if current_exhibit %>
-      <% add_exhibit_meta_content %>
+      <% add_exhibit_meta_content %> <%# herb:disable erb-no-unused-expressions %>
     <% end %>
     <%= yield(:meta) %>
     <%= javascript_tag "window.sirTrevorIcon = '#{asset_path('spotlight/blocks/sir-trevor-icons.svg')}'" %>

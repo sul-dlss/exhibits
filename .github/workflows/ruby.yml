@@ -27,6 +27,10 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           # Automatically runs 'bundle install' and caches the gems
           bundler-cache: true
+      - name: Run herb analyze
+        run: bundle exec herb analyze app
+      - name: Run herb lint
+        run: bundle exec herb lint app
       - name: Setup db
         run: bin/rails db:test:prepare
       - name: Run tests

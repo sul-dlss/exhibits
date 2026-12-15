@@ -1,6 +1,6 @@
 <% if @document.reference? && @document.cites_other_documents? %>
-  <div class='col-md-12 record-metadata-section'
-       data-controller='cited-documents'
+  <div class="col-md-12 record-metadata-section"
+       data-controller="cited-documents"
        data-cited-documents-path-value="<%= documents_list_exhibit_catalog_path(exhibit_id: @exhibit) %>"
        data-cited-documents-document-ids-value="<%= @document.related_document_ids.to_json %>"
   >

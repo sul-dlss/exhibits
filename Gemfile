@@ -53,6 +53,8 @@ group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug'
 
+  gem 'herb', '~> 0.10'
+
   gem 'database_cleaner'
 
   gem 'rubocop', require: false

@@ -3,7 +3,7 @@
 
   <%= bootstrap_form_for('object', layout: :horizontal, label_col: 'col-md-2', control_col: 'col-md-6', html: { data: { action: 'submit->index-status#preventSubmit' } }) do |f| %>
     <div class="form-group row">
-      <%= f.label :druid, for: 'object_druid', class: 'col-form-label col-md-2'%>
+      <%= f.label :druid, for: 'object_druid', class: 'col-form-label col-md-2' %>
       <div class="col-md-6">
         <auto-complete src="<%= autocomplete_exhibit_dor_harvester_index_statuses_path(current_exhibit) %>" for="exhibit-status-popup" data-action="auto-complete-change->index-status#add">
           <%= f.text_field :druid, wrapper: false, class: 'form-control', role: 'combobox', 'aria-labelledby': 'site-search-type', name: 'exhibit-status', data: { behavior: 'index-status-typeahead' } %>

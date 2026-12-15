@@ -7,11 +7,13 @@
       <% if @document %>
         <p>
           Adjust the image so that the viewer contains the area you want to display to exhibit visitors.
-          <ul>
-            <li>Click-and-drag to adjust position</li>
-            <li>Adjust zoom-level</li>
-            <li>Change page (for multi-page items)</li>
-          </ul>
+        </p>
+        <ul>
+          <li>Click-and-drag to adjust position</li>
+          <li>Adjust zoom-level</li>
+          <li>Change page (for multi-page items)</li>
+        </ul>
+        <p>
           Select "Save changes" to save the image area.
         </p>
         <%= render CustomViewerComponent.new(presenter: document_presenter(@document), view_config: blacklight_config) %>

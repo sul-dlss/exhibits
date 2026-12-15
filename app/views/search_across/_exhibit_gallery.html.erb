@@ -1,4 +1,4 @@
-<% # container for all documents in index gallery view -%>
+<%# container for all documents in index gallery view -%>
 
 <div class="exhibit-<%= document_index_view_type %> row row-cols-1 row-cols-sm-2 row-cols-md-3">
   <% documents.sort_by { |x| exhibit_metadata.dig(x.slug, 'title') if params[:sort] != 'count' }.each do |exhibit| %>
