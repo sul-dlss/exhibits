@@ -793,6 +793,7 @@ GEM
 
 PLATFORMS
   arm64-darwin
+  arm64-darwin-27
   x86_64-linux
   x86_64-linux-gnu
 
