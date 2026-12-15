@@ -3,21 +3,18 @@
 require 'rails_helper'
 
 RSpec.describe SolrDocument do
-  describe '#export_as_mods' do
+  describe '#mods_url' do
     subject { described_class.new(druid: '123') }
 
-    it 'provides the original MODS metadata' do
-      stub_request(:get, 'https://purl.stanford.edu/123.mods').to_return(status: 200,
-                                                                         body: '<mods></mods>',
-                                                                         headers: {})
-      expect(subject.export_as_mods).to eq '<mods></mods>'
+    it 'is the PURL MODS endpoint' do
+      expect(subject.mods_url).to eq 'https://purl.stanford.edu/123.mods'
     end
 
-    context 'for a document without mods' do
+    context 'for a document without a druid' do
       subject { described_class.new }
 
       it 'does not provide a MODS export' do
-        expect(subject).not_to respond_to(:export_as_mods)
+        expect(subject.export_formats).not_to have_key(:mods)
       end
     end
   end

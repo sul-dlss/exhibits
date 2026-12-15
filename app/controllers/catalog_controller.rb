@@ -535,6 +535,16 @@ class CatalogController < ApplicationController
     render json: @documents
   end
 
+  private
+
+  # Redirect MODS requests to PURL instead of proxying the response.
+  # This must be registered before calling super, because the first
+  # handler registered for a format wins.
+  def additional_export_formats(document, format)
+    format.mods { redirect_to document.mods_url, allow_other_host: true } if document.export_formats.key?(:mods)
+    super
+  end
+
   class << self
     def document_has_full_text_and_search_is_query?(context, _config, document)
       context.params[:q].present? && document.full_text?
