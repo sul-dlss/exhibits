@@ -249,7 +249,8 @@ def display_type(resource)
   end
 end
 
+# A collection may not have public metadata on PURL, in which case it has no title
 def coll_title(resource)
   @collection_titles ||= {}
-  @collection_titles[resource.druid] ||= resource.cocina_record.label
+  @collection_titles[resource.druid] ||= resource.cocina_record&.label
 end
