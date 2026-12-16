@@ -9,7 +9,7 @@
   background-size: 24px;
   padding-left: 28px;
 
-  @include media-breakpoint-up(md) {
+  @media (min-width: 768px) {
     padding-left: 20px;
   }
 }

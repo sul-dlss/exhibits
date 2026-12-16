@@ -4,7 +4,6 @@
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.12",
     "@popperjs/core": "^2.11.8",
-    "autoprefixer": "^10.4.20",
     "blacklight-frontend": "^9.2.1",
     "blacklight-gallery": "^6.1.0",
     "blacklight-heatmaps": "^2.1.0",
@@ -20,21 +19,13 @@
     "leaflet-iiif": "^3.0.0",
     "leaflet-sidebar": "^0.2.4",
     "leaflet.path.drag": "^0.0.6",
-    "nodemon": "^3.1.7",
     "openseadragon": "^5.0.1",
     "openseadragon-rails": "^1.0.16",
-    "postcss": "^8.4.49",
-    "postcss-cli": "^11.0.0",
-    "sass": "^1.82.0",
     "sir-trevor": "^0.8.2",
     "sortablejs": "^1.15.6",
     "spotlight-frontend": "6.0.0"
   },
   "scripts": {
-    "build:css:compile": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
-    "build:css:prefix": "postcss ./app/assets/builds/application.css --use=autoprefixer --output=./app/assets/builds/application.css",
-    "build:css": "yarn build:css:compile && yarn build:css:prefix",
-    "watch:css": "nodemon --watch ./app/assets/stylesheets/ --ext scss --exec \"yarn build:css\"",
     "build": "rollup -c --bundleConfigAsCjs rollup.config.js"
   },
   "browserslist": [

@@ -1,46 +1,44 @@
 .exhibit-list {
   .card {
     flex-direction: row;
-    margin-bottom: $spacer;
+    margin-bottom: 1rem;
 
-    @media (max-width: breakpoint-max(sm)) {
+    @media (max-width: 575.98px) {
       background-color: unset !important;
       border: unset;
     }
   }
 
   .card-body {
-    @media (max-width: breakpoint-max(sm)) {
+    padding-bottom: 0.5rem;
+    padding-top: 0.5rem;
+    flex-direction: column;
+
+    @media (max-width: 575.98px) {
       padding-top: 0;
     }
-
-    padding-bottom: $spacer * 0.5;
-    padding-top: $spacer * 0.5;
-    flex-direction: column;
   }
 
   .card-title {
-    @extend .h3;
-
-    @media (max-width: breakpoint-max(sm)) {
+    @media (max-width: 575.98px) {
       font-size: 20px;
     }
 
     .badge {
-      font-size: 75%; // Reset font-size to what bootstrap sets
+      font-size: 75%; /* Reset font-size to what bootstrap sets */
       vertical-align: bottom;
     }
   }
 
   .card-img {
-    @media (max-width: breakpoint-max(sm)) {
-      max-width: 100px;
-    }
-
     display: flex;
     flex-direction: column;
     max-width: 200px;
     width: auto;
+
+    @media (max-width: 575.98px) {
+      max-width: 100px;
+    }
 
     img {
       object-fit: contain;
@@ -50,24 +48,25 @@
   .exhibit-description,
   &:hover .exhibit-description,
   &:focus-within .exhibit-description {
-    @extend .my-1;
+    margin-block: 0.25rem !important;
     max-height: inherit;
   }
 
   .subtitle {
-    @media (max-width: breakpoint-max(sm)) {
-      margin-bottom: $spacer * 0.25;
-    }
-
     font-size: 1rem;
-    line-height: $headings-line-height;
+    line-height: 1.2;
     text-align: left;
+
+    @media (max-width: 575.98px) {
+      margin-bottom: 0.25rem;
+    }
   }
 
   .description {
     -webkit-line-clamp: 4;
     max-width: 75ch;
-    @media (max-width: breakpoint-max(sm)) {
+
+    @media (max-width: 575.98px) {
       display: none;
     }
   }
@@ -79,12 +78,8 @@
 
 .exhibit-gallery {
   .card-body {
-    @extend .p-3;
+    padding: 1rem !important;
     text-align: center;
-  }
-
-  .card-title {
-    @extend .h4;
   }
 
   .description {
@@ -95,7 +90,7 @@
   .exhibit-description,
   &:hover .exhibit-description,
   &:focus-within .exhibit-description {
-    @extend .mt-2;
+    margin-top: 0.5rem !important;
     margin-bottom: 0;
     max-height: inherit;
   }

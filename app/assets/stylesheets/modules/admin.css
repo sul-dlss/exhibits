@@ -1,0 +1,71 @@
+#external_resources_form {
+  .accordion > .card {
+    overflow: visible;
+  }
+}
+
+.form-group.sdr-form {
+  margin-left: 10px;
+}
+
+button[aria-expanded="true"] + .icon-expand-rotate svg {
+  transform: rotate(90deg);
+}
+
+.text-as-label {
+  font-weight: bold;
+}
+
+h3 + .table.analytics,
+.h3 + .table.analytics {
+  margin-top: 2rem;
+}
+
+.table.analytics {
+  --bs-table-color: #000;
+  --bs-table-bg: #f8f9fa;
+  --bs-table-border-color: rgb(77.8039215686%, 78.1176470588%, 78.431372549%);
+  --bs-table-striped-bg: rgb(92.3921568627%, 92.7647058824%, 93.137254902%);
+  --bs-table-striped-color: #000;
+  --bs-table-active-bg: rgb(87.5294117647%, 87.8823529412%, 88.2352941176%);
+  --bs-table-active-color: #000;
+  --bs-table-hover-bg: rgb(89.9607843137%, 90.3235294118%, 90.6862745098%);
+  --bs-table-hover-color: #000;
+  color: var(--bs-table-color);
+  border-color: var(--bs-table-border-color);
+
+  .value {
+    color: var(--bs-heading-color);
+    font-size: 2rem;
+    font-weight: 700;
+    padding-bottom: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--bs-border-color);
+  }
+
+  + h4,
+  + .h4 {
+    margin-top: 4rem;
+  }
+}
+
+.table.popular-pages thead {
+  border-top: 1px solid var(--bs-border-color);
+}
+
+[data-behavior="translation-progress"] .badge {
+  background-color: var(--stanford-fog-light);
+  border-radius: 3px;
+  color: var(--bs-black);
+  font-weight: normal;
+}
+
+#new_language {
+  margin-bottom: 3rem;
+}
+
+.translation-subheading {
+  font-size: 1.75rem;
+  margin-top: 3rem;
+  padding-bottom: 1rem;
+}

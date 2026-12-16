@@ -10,7 +10,7 @@
   background-color: transparent;
   border: 0;
   box-shadow: none;
-  padding: $spacer 0;
+  padding: 1rem 0;
 }
 
 .blacklight-catalog-show {
@@ -23,7 +23,7 @@
   }
 
   .document-metadata {
-    margin-top: 2 * $spacer;
+    margin-top: 2rem;
 
     dd {
       max-width: 45em;
@@ -40,14 +40,15 @@
   padding: 0;
 }
 
-// Hide image border for this widget only because curators use it with images
-// they want to blend into the page background.
+/* Hide image border for this widget only because curators use it with images */
+/* they want to blend into the page background. */
 .uploaded-items-block .img-thumbnail {
   border: 0;
 }
 
 #document {
-  h1 {
+  h1,
+  .h1 {
     font-size: 1.5rem;
   }
 }
@@ -73,8 +74,8 @@
     .document {
       box-sizing: content-box;
       min-height: 100px;
-      padding-bottom: $spacer;
-      padding-top: $spacer;
+      padding-bottom: 1rem;
+      padding-top: 1rem;
     }
 
     .document-counter {
@@ -94,7 +95,7 @@
     dl {
       display: block;
 
-      // Override the max-width's (set by bootstrap's columns)
+      /* Override the max-width's (set by bootstrap's columns) */
       dt,
       dd {
         max-width: 100%;
@@ -113,6 +114,6 @@
 
 .btn-primary {
   .blacklight-icons svg {
-    fill: $white;
+    fill: var(--bs-white);
   }
 }
